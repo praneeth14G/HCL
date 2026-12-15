@@ -3,7 +3,7 @@
 
 import java.util.*;
 
-public class D11 {
+class D11 {
     public static void main(String[] args) {
 
 // 1. Course list using List.of() (Java 9)
