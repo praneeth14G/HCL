@@ -154,7 +154,7 @@ USE food_del_db;
 
 -- left join
 SELECT
- c.cusotmer_names,
+ c.cusotmer_name,
  o.order_id,
  o.total_amount
  FROM customers c
@@ -165,9 +165,9 @@ UNION ALL
 
  -- Right join
  SELECT
- c.customer_id,
- c.customer_name,
- o.order_id
+ c.cusotmer_name,
+ o.order_id,
+ o.total_amount
 FROM customers c
 RIGHT JOIN orders o
 ON c.customer_id = o.customer_id;
