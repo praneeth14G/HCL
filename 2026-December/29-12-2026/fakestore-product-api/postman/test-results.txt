@@ -4,47 +4,47 @@ FakeStore Product API
 
 ❏ FakeStore
 ↳ Get FakeStore products
-  GET http://localhost:8080/fakestore/products [200 OK, 10.81kB, 1170ms]
+  GET http://localhost:8080/fakestore/products [200 OK, 10.81kB, 6.4s]
   ✓  status is 200
   ✓  list is not empty
 
 ↳ Get FakeStore products by category
-  GET http://localhost:8080/fakestore/products?category=electronics [200 OK, 3.79kB, 432ms]
+  GET http://localhost:8080/fakestore/products?category=electronics [200 OK, 3.79kB, 1947ms]
   ✓  status is 200
   ✓  only electronics
 
 ↳ Get FakeStore product by id
-  GET http://localhost:8080/fakestore/products/1 [200 OK, 522B, 3.1s]
+  GET http://localhost:8080/fakestore/products/1 [200 OK, 522B, 178ms]
   ✓  status is 200
   ✓  id is 1
 
 ↳ Get FakeStore product by id - not found
-  GET http://localhost:8080/fakestore/products/9999 [404 Not Found, 323B, 286ms]
+  GET http://localhost:8080/fakestore/products/9999 [404 Not Found, 323B, 186ms]
   ✓  status is 404
 
 ↳ Import FakeStore products
-  POST http://localhost:8080/fakestore/import [200 OK, 183B, 1035ms]
+  POST http://localhost:8080/fakestore/import [200 OK, 183B, 681ms]
   ✓  status is 200
   ✓  has counts
 
 ↳ Import again - all skipped
-  POST http://localhost:8080/fakestore/import [200 OK, 183B, 1983ms]
+  POST http://localhost:8080/fakestore/import [200 OK, 183B, 3.6s]
   ✓  status is 200
   ✓  nothing imported twice
 
 ❏ Products
 ↳ Create product
-  POST http://localhost:8080/products [201 Created, 348B, 26ms]
+  POST http://localhost:8080/products [201 Created, 348B, 22ms]
   ✓  status is 201
   ✓  title is saved
 
 ↳ Create product - validation error
-  POST http://localhost:8080/products [400 Bad Request, 381B, 5ms]
+  POST http://localhost:8080/products [400 Bad Request, 382B, 4ms]
   ✓  status is 400
   ✓  has field errors
 
 ↳ Create product - broken JSON
-  POST http://localhost:8080/products [400 Bad Request, 294B, 3ms]
+  POST http://localhost:8080/products [400 Bad Request, 294B, 4ms]
   ✓  status is 400
 
 ↳ Create product - duplicate title
@@ -57,7 +57,7 @@ FakeStore Product API
   ✓  page 0 with size 10
 
 ↳ Get all products - paginated and sorted
-  GET http://localhost:8080/products?page=0&size=5&sortBy=price&direction=desc [200 OK, 2.4kB, 3ms]
+  GET http://localhost:8080/products?page=0&size=5&sortBy=price&direction=desc [200 OK, 2.4kB, 4ms]
   ✓  status is 200
   ✓  5 products in the page
   ✓  highest price first
@@ -77,46 +77,46 @@ FakeStore Product API
   ✓  status is 404
 
 ↳ Get product by id - id is not a number
-  GET http://localhost:8080/products/abc [400 Bad Request, 277B, 2ms]
+  GET http://localhost:8080/products/abc [400 Bad Request, 277B, 3ms]
   ✓  status is 400
 
 ↳ Update product
-  PUT http://localhost:8080/products/21 [200 OK, 309B, 9ms]
+  PUT http://localhost:8080/products/21 [200 OK, 309B, 10ms]
   ✓  status is 200
   ✓  price is updated
 
 ↳ Update product - validation error
-  PUT http://localhost:8080/products/21 [400 Bad Request, 312B, 1ms]
+  PUT http://localhost:8080/products/21 [400 Bad Request, 311B, 1ms]
   ✓  status is 400
 
 ↳ Update product - not found
-  PUT http://localhost:8080/products/999999 [404 Not Found, 317B, 3ms]
+  PUT http://localhost:8080/products/999999 [404 Not Found, 316B, 5ms]
   ✓  status is 404
 
 ↳ Delete product
-  DELETE http://localhost:8080/products/21 [204 No Content, 112B, 5ms]
+  DELETE http://localhost:8080/products/21 [204 No Content, 112B, 6ms]
   ✓  status is 204
 
 ↳ Delete product - not found
-  DELETE http://localhost:8080/products/21 [404 Not Found, 309B, 1ms]
+  DELETE http://localhost:8080/products/21 [404 Not Found, 309B, 3ms]
   ✓  status is 404
 
-┌─────────────────────────┬───────────────────┬───────────────────┐
-│                         │          executed │            failed │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              iterations │                 1 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│                requests │                21 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│            test-scripts │                21 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│      prerequest-scripts │                 0 │                 0 │
-├─────────────────────────┼───────────────────┼───────────────────┤
-│              assertions │                34 │                 0 │
-├─────────────────────────┴───────────────────┴───────────────────┤
-│ total run duration: 8.3s                                        │
-├─────────────────────────────────────────────────────────────────┤
-│ total data received: 23.44kB (approx)                           │
-├─────────────────────────────────────────────────────────────────┤
-│ average response time: 386ms [min: 1ms, max: 3.1s, s.d.: 796ms] │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 21 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 21 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 34 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 13.4s                                        │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 23.44kB (approx)                            │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 629ms [min: 1ms, max: 6.4s, s.d.: 1565ms] │
+└──────────────────────────────────────────────────────────────────┘

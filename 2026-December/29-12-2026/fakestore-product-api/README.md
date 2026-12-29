@@ -107,7 +107,7 @@ The same collection can be run from the terminal with Newman:
 npx newman run postman/FakeStore-Product-API.postman_collection.json
 ```
 
-Output of the last Newman run (with H2) is in `postman/test-results.txt`.
+Output of the last Newman run (with MySQL) is in `postman/test-results.txt`.
 
 ## Project structure
 
